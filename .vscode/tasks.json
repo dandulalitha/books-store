@@ -1,0 +1,50 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. Start Database",
+      "type": "shell",
+      "command": "docker-compose up -d db",
+      "problemMatcher": []
+    },
+    {
+      "label": "2. Start Flask Backend",
+      "type": "shell",
+      "command": ".venv\\Scripts\\Activate.ps1; $env:FLASK_APP='run:app'; python run.py",
+      "dependsOn": ["1. Start Database"],
+      "problemMatcher": []
+    },
+    {
+      "label": "3. Start Landing Page",
+      "type": "shell",
+      "command": "cd frontend/landing; npm run dev",
+      "problemMatcher": []
+    },
+    {
+      "label": "4. Start Seller Portal",
+      "type": "shell",
+      "command": "cd frontend/seller-portal; npm run dev",
+      "problemMatcher": []
+    },
+    {
+      "label": "5. Start Buyer Portal",
+      "type": "shell",
+      "command": "cd frontend/buyer-portal; npm run dev",
+      "problemMatcher": []
+    },
+    {
+      "label": "🚀 Launch BookVerse App",
+      "dependsOn": [
+        "2. Start Flask Backend",
+        "3. Start Landing Page",
+        "4. Start Seller Portal",
+        "5. Start Buyer Portal"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
